@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Sarah S Accessories Maison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Shown until Supabase keys are added -->
+  <section class="center-card" id="setupNotice" hidden>
+    <h1>Almost there</h1>
+    <p>The admin page needs a database connection. Open <code>js/config.js</code>, add your Supabase URL and anon key, then reload this page.</p>
+    <p>Full steps are in <code>README.md</code>.</p>
+  </section>
+
+  <!-- Login -->
+  <section class="center-card" id="loginView" hidden>
+    <p class="mark">Sarah S Accessories Maison</p>
+    <h1>Admin sign in</h1>
+    <form id="loginForm">
+      <label>Email
+        <input type="email" id="email" required autocomplete="username">
+      </label>
+      <label>Password
+        <input type="password" id="password" required autocomplete="current-password">
+      </label>
+      <p class="error" id="loginErr" role="alert"></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="dashView" hidden>
+    <header class="top">
+      <div>
+        <p class="mark">Sarah S Accessories Maison</p>
+        <h1>Store admin</h1>
+      </div>
+      <div class="top-actions">
+        <a class="btn ghost" href="index.html" target="_blank" rel="noopener">View store</a>
+        <button class="btn ghost" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" type="button" data-tab="productsPanel" role="tab" aria-selected="true">Items</button>
+      <button class="tab" type="button" data-tab="settingsPanel" role="tab" aria-selected="false">Store settings</button>
+    </nav>
+
+    <main class="panel-wrap">
+
+      <!-- Items -->
+      <section id="productsPanel" class="panel">
+        <form id="productForm" class="card">
+          <h2 id="formTitle">Add a new item</h2>
+          <div class="fields">
+            <label>Name
+              <input id="name" type="text" required maxlength="120" placeholder="e.g. Gold Pearl Drop Earrings">
+            </label>
+            <label>Price (₦)
+              <input id="price" type="number" min="0" step="1" required inputmode="numeric" placeholder="8500">
+            </label>
+            <label>Category
+              <input id="category" type="text" list="catList" maxlength="40" placeholder="e.g. Jewellery">
+              <datalist id="catList"></datalist>
+            </label>
+            <label class="wide">Description (optional)
+              <textarea id="description" rows="2" maxlength="300" placeholder="A short line about the piece"></textarea>
+            </label>
+            <label class="wide">Photo
+              <input id="image" type="file" accept="image/*">
+              <span class="hint" id="imageHint">Choose a clear photo. It is resized automatically before upload.</span>
+            </label>
+            <div class="preview wide" id="preview" hidden><img id="previewImg" alt="Photo preview"></div>
+            <label class="check"><input id="inStock" type="checkbox" checked> In stock</label>
+            <label class="check"><input id="featured" type="checkbox"> Feature on homepage</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" id="saveBtn" type="submit">Add item</button>
+            <button class="btn ghost" id="cancelEdit" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+
+        <div class="list-head">
+          <h2>All items <span id="itemCount"></span></h2>
+        </div>
+        <div id="itemList" class="item-list"></div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settingsPanel" class="panel" hidden>
+        <form id="settingsForm" class="card">
+          <h2>Store settings</h2>
+          <div class="fields">
+            <label>WhatsApp number for orders
+              <input id="sWhatsapp" type="tel" placeholder="07065263181">
+              <span class="hint">Local (0706...) or international (234706...) format both work.</span>
+            </label>
+            <label>Instagram (link or handle)
+              <input id="sInstagram" type="text" placeholder="@yourhandle">
+            </label>
+            <label>TikTok (link or handle)
+              <input id="sTiktok" type="text" placeholder="@yourhandle">
+            </label>
+            <label class="wide">Homepage headline
+              <input id="sHeroTitle" type="text" maxlength="90">
+            </label>
+            <label class="wide">Homepage intro text
+              <textarea id="sHeroText" rows="3" maxlength="240"></textarea>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="saveSettings">Save settings</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

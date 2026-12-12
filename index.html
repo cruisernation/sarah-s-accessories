@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarah S Accessories Maison | Lifestyle &amp; Accessories</title>
+  <meta name="description" content="Elegant accessories and lifestyle pieces from Sarah S Accessories Maison. Order easily on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Sarah S Accessories Maison">
+        <span class="brand-main">Sarah S</span>
+        <span class="brand-sub">Accessories Maison</span>
+      </a>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span>Cart (<b id="cartCount">0</b>)</span>
+      </button>
+    </div>
+    <div class="wrap">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search accessories..." autocomplete="off">
+      </label>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="kicker">Sarah S Accessories Maison</p>
+        <h1 id="heroTitle">Quality without compromise.</h1>
+        <p class="lead" id="heroText"></p>
+        <div class="hero-actions">
+          <a class="text-btn" href="#shop">Shop accessories</a>
+          <a class="text-btn gold" href="#request">Request a piece</a>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisual" aria-hidden="true"><span>S</span></div>
+    </section>
+
+    <section class="shop wrap" id="shop">
+      <h2>Available pieces</h2>
+      <p class="count" id="count">Loading...</p>
+      <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Nothing matches your search. Try another word or request the piece below.</p>
+    </section>
+
+    <section class="request" id="request">
+      <div class="wrap request-inner">
+        <h2>Can't find what you want?</h2>
+        <p>Tell us the piece, style or colour and we'll reply on WhatsApp.</p>
+        <textarea id="requestText" rows="3" placeholder="e.g. Gold hoop earrings, medium size"></textarea>
+        <button class="solid-btn light" id="requestBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4A8 8 0 1 1 20 11.5z"/></svg>
+          Ask on WhatsApp
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="foot-brand">Sarah S Accessories Maison</p>
+      <p class="foot-tag">Lifestyle &amp; accessories, chosen with care.</p>
+      <nav class="socials" id="socials" aria-label="Social links"></nav>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Your cart">
+    <div class="drawer-head">
+      <h3>Your cart</h3>
+      <button type="button" class="icon-btn" id="closeCart" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>Total</span><strong id="cartTotal">₦0</strong></div>
+      <a class="solid-btn" id="orderBtn" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4A8 8 0 1 1 20 11.5z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <button class="cart-bar" id="cartBar" type="button" hidden>
+    <span>Cart (<b id="barCount">0</b>)</span>
+    <strong id="barTotal">₦0</strong>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>
