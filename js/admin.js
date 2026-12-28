@@ -65,6 +65,7 @@
       items = await getProducts();
       renderList();
       const s = await getSettings();
+      $("sSaleOn").checked = !!s.sale_on;
       $("sWhatsapp").value = s.whatsapp || "";
       $("sInstagram").value = s.instagram || "";
       $("sTiktok").value = s.tiktok || "";
@@ -93,7 +94,7 @@
           '<div class="thumb">' + thumb + "</div>" +
           '<div class="row-main">' +
             "<strong>" + esc(p.name) + "</strong>" +
-            "<span>" + money(p.price) + (p.category ? " · " + esc(p.category) : "") + "</span>" +
+            "<span>" + money(p.price) + (p.sale_price ? " · Sale price " + money(p.sale_price) : "") + (p.category ? " · " + esc(p.category) : "") + "</span>" +
             '<div class="tags">' +
               (p.in_stock === false ? '<span class="tag out">Sold out</span>' : '<span class="tag ok">In stock</span>') +
               (p.featured ? '<span class="tag star">Featured</span>' : "") +
@@ -169,6 +170,7 @@
     editing = p;
     $("name").value = p.name || "";
     $("price").value = p.price != null ? p.price : "";
+    $("salePrice").value = p.sale_price != null ? p.sale_price : "";
     $("category").value = p.category || "";
     $("description").value = p.description || "";
     $("inStock").checked = p.in_stock !== false;
@@ -188,6 +190,11 @@
     e.preventDefault();
     const btn = $("saveBtn");
     const wasEditing = !!editing;
+    const salePrice = $("salePrice").value ? Number($("salePrice").value) : null;
+    if (salePrice !== null && salePrice >= Number($("price").value)) {
+      toast("Sale price must be lower than the price", true);
+      return;
+    }
     btn.disabled = true;
     btn.textContent = "Saving...";
     try {
@@ -199,6 +206,7 @@
       const row = {
         name: $("name").value.trim(),
         price: Number($("price").value),
+        sale_price: salePrice,
         category: $("category").value.trim() || null,
         description: $("description").value.trim() || null,
         image_url,
@@ -260,6 +268,7 @@
     btn.disabled = true;
     const { error } = await sb.from("settings").upsert({
       id: 1,
+      sale_on: $("sSaleOn").checked,
       whatsapp: $("sWhatsapp").value.trim() || null,
       instagram: $("sInstagram").value.trim() || null,
       tiktok: $("sTiktok").value.trim() || null,
