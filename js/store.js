@@ -1,6 +1,6 @@
 /* Storefront: loads products, filters, cart, WhatsApp ordering */
 (function () {
-  const { C, configured, getProducts, getSettings, money, esc, waLink, socialUrl } = Common;
+  const { C, configured, getProducts, getSettings, money, esc, onSale, priceOf, waLink, socialUrl } = Common;
   const $ = (id) => document.getElementById(id);
   const KEY = "sarahs_cart_v1";
 
@@ -62,12 +62,16 @@
         ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy">'
         : '<span class="ph">' + esc((p.name || "S").charAt(0)) + "</span>";
       const inCart = cart.some((i) => i.id === p.id);
+      const sale = onSale(p, settings.sale_on);
+      const price = sale
+        ? '<p class="price"><s class="old-price">' + money(p.price) + "</s> " + money(p.sale_price) + "</p>"
+        : '<p class="price">' + money(p.price) + "</p>";
       return (
         '<article class="card' + (sold ? " sold" : "") + '">' +
-          '<div class="card-img">' + img + (sold ? '<span class="badge">Sold out</span>' : "") + "</div>" +
+          '<div class="card-img">' + img + (sold ? '<span class="badge">Sold out</span>' : sale ? '<span class="badge">Sale</span>' : "") + "</div>" +
           "<h3>" + esc(p.name) + "</h3>" +
           (p.description ? '<p class="desc">' + esc(p.description) + "</p>" : "") +
-          '<p class="price">' + money(p.price) + "</p>" +
+          price +
           '<button type="button" class="add-btn' + (inCart ? " added" : "") + '" data-add="' + esc(p.id) + '"' + (sold ? " disabled" : "") + ">" +
             (sold ? "Sold out" : inCart ? "Added, add another" : "+ Add to cart") +
           "</button>" +
@@ -122,7 +126,7 @@
     if (!p || p.in_stock === false) return;
     const line = cart.find((i) => String(i.id) === String(id));
     if (line) line.qty += 1;
-    else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
+    else cart.push({ id: p.id, name: p.name, price: priceOf(p, settings.sale_on), qty: 1 });
     saveCart(); renderCart(); renderGrid();
   }
 
@@ -143,7 +147,7 @@
   function reconcileCart() {
     cart = cart.map((i) => {
       const p = products.find((x) => String(x.id) === String(i.id));
-      return p && p.in_stock !== false ? { ...i, name: p.name, price: Number(p.price) } : null;
+      return p && p.in_stock !== false ? { ...i, name: p.name, price: priceOf(p, settings.sale_on) } : null;
     }).filter(Boolean);
     saveCart();
   }
