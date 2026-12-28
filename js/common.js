@@ -42,6 +42,16 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  // A sale applies only when the sale switch is on and the sale price is lower
+  function onSale(p, saleOn) {
+    const sale = Number(p.sale_price);
+    return !!saleOn && sale > 0 && sale < Number(p.price);
+  }
+
+  function priceOf(p, saleOn) {
+    return Number(onSale(p, saleOn) ? p.sale_price : p.price);
+  }
+
   // 0706... -> 234706...
   function waNumber(raw) {
     let d = String(raw || "").replace(/\D/g, "");
@@ -62,5 +72,5 @@
     return kind === "tiktok" ? "https://www.tiktok.com/@" + h : "https://www.instagram.com/" + h;
   }
 
-  window.Common = { C, configured, sb, getProducts, getSettings, money, esc, waNumber, waLink, socialUrl };
+  window.Common = { C, configured, sb, getProducts, getSettings, money, esc, onSale, priceOf, waNumber, waLink, socialUrl };
 })();
