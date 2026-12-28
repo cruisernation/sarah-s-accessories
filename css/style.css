@@ -123,6 +123,7 @@ a { color: inherit; }
 .card h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.15; margin: 14px 0 4px; }
 .desc { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 .price { color: var(--rose-deep); font-weight: 600; margin: 0 0 12px; }
+.old-price { color: var(--muted); font-weight: 400; margin-right: 6px; }
 .add-btn {
   align-self: flex-start; background: none; border: 0; padding: 0 0 5px; border-bottom: 2px solid var(--ink);
   font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-top: auto;
